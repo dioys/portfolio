@@ -188,7 +188,7 @@ div.video::after { content: "Video presentation coming soon"; }
   section { padding: 2.75rem 0; }
   .hero { padding-top: 2.5rem; }
   .hero-grid { grid-template-areas: "photo" "text" "btns"; gap: 1.5rem; }
-  .hero .photo { width: 150px; }
+  .hero .photo { width: 150px; justify-self: center; }
   .hero .btn { font-size: 1rem; white-space: nowrap; padding: .65rem .8rem; }
   .links { gap: .9rem; font-size: .85rem; }
   .next { display: none; }
@@ -203,6 +203,8 @@ div.video::after { content: "Video presentation coming soon"; }
   .shots:hover .media img { filter: none; }
   .shots::after { position: static; grid-column: 1 / -1; justify-self: center; transform: none; opacity: 1; box-shadow: none;
     margin: .3rem 0 .2rem; font-size: .85rem; padding: .5rem 1.2rem; }
-  .stack { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+  #contact .buttons { flex-wrap: nowrap; gap: .5rem; }
+  #contact .btn { flex: 1; text-align: center; white-space: nowrap; font-size: .95rem; padding: .6rem .4rem; }
   .stack li, .stack li:nth-child(4) { grid-column: auto; font-size: .75rem; padding: .3rem .7rem; border-radius: 99px; }
 }
