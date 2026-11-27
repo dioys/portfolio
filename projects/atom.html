@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atom | Joyce Del Rosario</title>
+  <meta name="description" content="Atom is my personal AI assistant for Windows. He runs his own AI model on my laptop, so my files and memory never leave it. He answers questions about my s">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js"></script>
+  <script src="../circuit.js" defer></script>
+</head>
+<body>
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <!-- Top bar: Back to the main page, Next project, theme switch -->
+  <header class="nav detail-nav">
+    <a class="btn ghost" href="../index.html#projects">&larr; Back</a>
+    <a class="btn ghost next-project" href="gamy.html">Next project: Gamy &rarr;</a>
+    <button id="theme" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <main class="detail">
+    <section class="detail-head">
+      <div class="slide-head"><div class="logo-box"><img src="../assets/atom/logo.png" alt="Atom logo"></div><h1>Atom</h1></div>
+      <p class="details">Atom is my personal AI assistant for Windows. He runs his own AI model on my laptop, so my files and memory never leave it. He answers questions about my spreadsheets and code with sources, builds Power BI and Excel reports, controls my desktop, VS Code and Spotify, and listens for &ldquo;Hey Atom&rdquo;. I built the RAG search, caching, tool calling and safety layer myself, and packaged the model servers with Docker.</p>
+      <ul class="stack"><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/python.svg)"></i>Python</li><li>AI Agents</li><li>RAG &amp; Vector Search</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/qt.svg)"></i>PySide6 / Qt</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/docker.svg)"></i>Docker</li></ul>
+    </section>
+
+    <section>
+      <h2>Video presentation</h2>
+      <video class="video" controls preload="none" poster="../assets/atom/demo-poster.webp">
+        <source src="../assets/atom/demo.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+    </section>
+
+    <section class="explain">
+      <h2>Main features</h2>
+      <ol class="features">
+        <li><strong>Two brains with a router.</strong> Personal questions go to his local brain, which has your memory and files. General questions go to an online model that gets nothing about you. A neural network written by hand in NumPy (with backpropagation) decides which.</li>
+        <li><strong>AI agent with tool calling.</strong> The model picks and runs Atom's 45+ tools in an agentic loop, and reports what really happened.</li>
+        <li><strong>Ask your files (RAG).</strong> Excel, Word, PDF, PowerPoint and images are read with openpyxl, python-docx, pypdf, python-pptx, Pillow and OCR. Answers come from hybrid search: BM25 words plus meaning vectors, merged by reciprocal rank fusion and filtered for relevance. He names the file he used.</li>
+        <li><strong>Learns your code projects.</strong> Reads a project folder and answers with file names and line numbers. He re-learns changed files by himself.</li>
+        <li><strong>Data analyst and reports.</strong> Cleans data, runs statistics and draws dashboards with pandas, NumPy and matplotlib. Builds a full Power BI project (.pbip), Excel reports with native charts and Word reports, then opens them.</li>
+        <li><strong>Fast answers through caching.</strong> llama.cpp keeps and reuses what it already read (KV/prompt cache). Embeddings are cached by text fingerprint, and recent search results are kept in memory.</li>
+        <li><strong>Voice and character.</strong> Offline wake word, speech-to-text and a local voice, in a sci-fi HUD window with an animated character built with PySide6 (Qt).</li>
+        <li><strong>Instant commands.</strong> &quot;Pause Spotify&quot;, &quot;minimize VS Code&quot; and &quot;open Gamy in VS Code&quot; run at once, with no AI in between. Misheard words like &quot;pose&quot; for &quot;pause&quot; are handled.</li>
+        <li><strong>VS Code partner.</strong> His own VS Code extension, with HMAC-signed requests, lets him read errors and terminal output and run approved commands one after another. He warns you when a build fails and can hand a job to Claude Code.</li>
+        <li><strong>Desktop and Spotify control.</strong> Opens apps, moves, minimizes and closes windows, and plays, pauses or skips music.</li>
+        <li><strong>Memory that learns.</strong> Saved notes, your corrections, daily chat summaries and a skills profile, all on a USB brain drive. A LoRA fine-tuning pipeline (Unsloth on Google Colab) prepares training on made-up, privacy-checked examples.</li>
+        <li><strong>Watches your files.</strong> watchdog notices the moment a file is saved, and he points out problems without editing anything.</li>
+        <li><strong>Daily helper.</strong> Reminders, a to-do list and a morning briefing.</li>
+        <li><strong>Phone companion.</strong> An iPhone web app over a private Tailscale link, with pairing, encrypted push notifications (cryptography) and the phone as a microphone.</li>
+        <li><strong>Safety by design.</strong> He asks before typing, editing, deleting, installing or sending anything. He never reads key folders and deletes only to the Recycle Bin. Text in files and web pages is treated as information, never instructions. API keys live in Windows Credential Manager, and the local AI servers are password-protected and reachable from this PC only.</li>
+        <li><strong>Self-monitoring.</strong> Crashes, failed jobs and database errors go to a separate Problems list, with regular database health checks, plus brain backup and restore.</li>
+        <li><strong>Fact checking.</strong> Looks facts up on the web instead of trusting what the model remembers.</li>
+      </ol>
+    </section>
+
+    <section class="explain">
+      <h2>Tech stack</h2>
+      <p>Atom is an AI assistant built with Python 3.12. It also uses JavaScript for the VS Code extension and the iPhone web app, SQL for its databases, PowerShell for Windows scripts, HTML/CSS for the phone app, and YAML for Docker and CI.</p>
+      <p>His local AI runs on the laptop. Qwen2.5-Coder 7B, served by llama.cpp, is his private brain, and nomic-embed-text v1.5 handles search by meaning. Vosk hears the &quot;Hey Atom&quot; wake word, Kokoro speaks his voice and Tesseract reads text from the screen and images.</p>
+      <p>His cloud AI is the Groq API: gpt-oss-120b answers general questions, Whisper large-v3-turbo turns speech into text, and Llama 4 Scout reads pictures. Google Gemini, Anthropic Claude and Ollama are optional brains, all reached through the OpenAI Python SDK.</p>
+      <p>He connects to the Spotify Web API, DuckDuckGo search, Web Push, the VS Code Extension API, the Claude Code CLI and Windows APIs (pywinauto, Credential Manager). His databases are SQLite with FTS5 full-text search and vector storage, with JSON files for settings and notices.</p>
+      <p>For DevOps and tools, Docker and Docker Compose package his AI servers (NVIDIA GPU on WSL 2), and GitHub Actions runs CI and releases. PyInstaller builds the Windows app and ruff checks the code. Tailscale with Tailnet Lock secures the phone link, Power BI project files (TMDL, PBIR) hold his reports, and Obsidian keeps the build notes.</p>
+    </section>
+
+    <section class="explain">
+      <h2>Skills</h2>
+      <p class="skills-line">Python, SQL, JavaScript, PowerShell · LLMs (llama.cpp, Qwen, Groq, Gemini, Claude) · RAG, embeddings, vector search · tool calling / AI agents · LoRA fine-tuning · NumPy, pandas · PySide6 (Qt) · SQLite · Docker · GitHub Actions · Power BI</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Joyce Del Rosario</footer>
+</body>
+</html>

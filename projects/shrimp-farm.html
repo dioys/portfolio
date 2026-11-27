@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated Shrimp Farm Water Quality and Level Management System | Joyce Del Rosario</title>
+  <meta name="description" content="Shrimp farmers in Zambales still check their ponds by hand, and a sudden drop in oxygen can quickly stress and kill shrimp. Our team built floating, solar-">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js"></script>
+  <script src="../circuit.js" defer></script>
+</head>
+<body>
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <!-- Top bar: Back to the main page, Next project, theme switch -->
+  <header class="nav detail-nav">
+    <a class="btn ghost" href="../index.html#projects">&larr; Back</a>
+    <a class="btn ghost next-project" href="atom.html">Next project: Atom &rarr;</a>
+    <button id="theme" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <main class="detail">
+    <section class="detail-head">
+      <div class="slide-head"><div class="logo-box"><img src="../assets/shrimp/logo.png" alt="Automated Shrimp Farm System logo"></div><h1>Shrimp Farm Water Quality and Level Management System</h1></div>
+      <p class="details">Shrimp farmers in Zambales still check their ponds by hand, and a sudden drop in oxygen can quickly stress and kill shrimp. Our team built floating, solar-powered sensor devices that measure the water around the clock and send the readings over LoRa to a controller that turns on the aerator or pump by itself. I designed the gateway and the web dashboard that put the pond&rsquo;s readings online.</p>
+      <ul class="stack"><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/arduino.svg)"></i>Arduino C/C++</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/espressif.svg)"></i>ESP32</li><li>LoRa</li><li>IoT Sensors</li><li>Web Dashboard</li></ul>
+    </section>
+
+    <section class="explain">
+      <h2>Main features</h2>
+      <ol class="features">
+        <li><strong>Five water readings, two sensors each.</strong> pH, dissolved oxygen, temperature, turbidity and water level. Two sensors per parameter, on two floating devices in different parts of the pond, so one bad reading or one spot in the pond does not mislead the farmer.</li>
+        <li><strong>Floating sensor devices.</strong> Each device floats on PVC pipe and a tubular frame, with the electronics in a PVC board enclosure and a solar panel on top. Strings tie it to circular tubes in the middle of the pond, so it moves with the water but does not drift away.</li>
+        <li><strong>Water level without touching the water.</strong> An ultrasonic sensor mounted above the surface points down and measures the distance to the water.</li>
+        <li><strong>Long-range wireless link (LoRa).</strong> The WiFi LoRa 32 V3 board on each floating device sends its readings to a central receiver near the pond, using low power over long distances with no cables across the pond.</li>
+        <li><strong>Automatic aerator and pump control.</strong> The central receiver compares every reading with set limits. Low dissolved oxygen turns on the aerator; water that is too low or too high turns on the 1 HP water pump, through a 4-channel relay module with circuit breakers.</li>
+        <li><strong>Solar power, day and night.</strong> Each floating device has its own solar panel, charge controller, 12 V battery and LM2596 step-down converter. Logic level shifters let the 5 V sensors talk safely to the 3.3 V board.</li>
+        <li><strong>Gateway and web dashboard.</strong> A mini computer takes the readings from the receiver and puts them online for a web dashboard with live readings, system status and history.</li>
+        <li><strong>Calibrated and field-tested.</strong> Sensors were calibrated with pH calibration solutions and sodium hydroxide. The system was tested at a working shrimp farm for accuracy against reference instruments, response time of the aerator and pump, LoRa stability and solar power over time.</li>
+        <li><strong>User acceptance testing.</strong> Farm staff rated the system on an ISO/IEC 25010-based form (functional suitability, usability, reliability, effectiveness) on a 5-point Likert scale.</li>
+      </ol>
+    </section>
+
+    <section class="explain">
+      <h2>Tech stack</h2>
+      <p>The system is built on the Heltec WiFi LoRa 32 V3 board (ESP32-S3 with a LoRa radio), programmed in Arduino C/C++ in the Arduino IDE with WiFi and LoRa libraries. Two boards ride on the floating devices as transmitters and one is the central receiver and controller.</p>
+      <p>The sensors are analog dissolved oxygen, analog pH, DS18B20 temperature, analog turbidity and ultrasonic distance sensors. A 4-channel relay module switches the 1 HP water pump and the aerator motor.</p>
+      <p>Power comes from 12 V solar panels, solar charge controllers, 12 V batteries and LM2596 DC–DC step-down converters, with 4-channel logic level shifters between the 5 V sensors and the 3.3 V board.</p>
+      <p>The gateway is a Lora32 V3 next to the receiver that takes the data online for the web dashboard.</p>
+    </section>
+
+    <section class="explain">
+      <h2>Skills</h2>
+      <p class="skills-line">Arduino C/C++ · ESP32 (WiFi LoRa 32 V3) · LoRa · IoT sensors (pH, DO, DS18B20, turbidity, ultrasonic) · relay control · solar power systems · web dashboard · sensor calibration · ISO/IEC 25010 testing</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Joyce Del Rosario</footer>
+</body>
+</html>

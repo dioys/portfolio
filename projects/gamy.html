@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamy | Joyce Del Rosario</title>
+  <meta name="description" content="Gamy is a study buddy for college students: a roasting bear who reads your modules and quizzes you on them. His AI runs on your own laptop or phone, so you">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js"></script>
+  <script src="../circuit.js" defer></script>
+</head>
+<body>
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <!-- Top bar: Back to the main page, Next project, theme switch -->
+  <header class="nav detail-nav">
+    <a class="btn ghost" href="../index.html#projects">&larr; Back</a>
+    <a class="btn ghost next-project" href="shrimp-farm.html">Next project: Automated Shrimp Farm System &rarr;</a>
+    <button id="theme" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <main class="detail">
+    <section class="detail-head">
+      <div class="slide-head"><div class="logo-box"><img src="../assets/gamy/logo.png" alt="Gamy logo"></div><h1>Gamy</h1></div>
+      <p class="details">Gamy is a study buddy for college students: a roasting bear who reads your modules and quizzes you on them. His AI runs on your own laptop or phone, so your lessons stay yours. I built the quiz generator, the math engine that turns lessons into problems at three levels, the on-device RAG search, and the cloud backup with tested security rules.</p>
+      <ul class="stack"><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/flutter.svg)"></i>Flutter</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/dart.svg)"></i>Dart</li><li>On-device LLMs</li><li>RAG &amp; Vector Search</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/firebase.svg)"></i>Firebase</li></ul>
+    </section>
+
+    <section>
+      <h2>Video presentation</h2>
+      <video class="video" controls preload="none" poster="../assets/gamy/demo-poster.webp">
+        <source src="../assets/gamy/demo.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+    </section>
+
+    <section class="explain">
+      <h2>Main features</h2>
+      <ol class="features">
+        <li><strong>Chat with your modules (RAG).</strong> Gamy answers from the student's own lessons. Modules are cut into chunks, EmbeddingGemma turns each into a meaning vector, and cosine similarity finds the right part. Indexing runs in the background, so a 700-page book doesn't freeze the app.</li>
+        <li><strong>On-device AI brain.</strong> Qwen3 0.6B runs through llama.cpp (the llamadart package) on the CPU, with no server and no API keys. The 480 MB brain is an optional download.</li>
+        <li><strong>Reads any module.</strong> PDFs through PDFium (pdfrx), Word and PowerPoint files read straight from their XML (archive), and photos read with Google ML Kit text recognition (OCR) on Android.</li>
+        <li><strong>Quiz generator without AI.</strong> Rule-based engine for multiple choice, true or false, identification, fill in the blank, matching, and mixed quizzes grouped into parts. It skips cross-references, proofs and personal details such as emails and phone numbers.</li>
+        <li><strong>Problem-solving engine.</strong> Its own math parser and calculator with exact fractions. Numerical methods: bisection, false position, successive substitution, Jacobi and Gauss-Seidel, each with the module's own solution table.</li>
+        <li><strong>36 lesson packs at three levels.</strong> College algebra, trigonometry, analytic geometry, statistics and probability, at Easy, Medium and Hard. Gamy detects which lessons a module really teaches (a density rule) and only makes problems for those.</li>
+        <li><strong>Learns from worked examples.</strong> Finds the module's solved examples, even ones written as paragraphs, re-checks every step with its calculator, then re-solves them with new numbers. An example it can't re-check is skipped.</li>
+        <li><strong>Fair answer checking.</strong> Accepts fractions, units, any correct form of an expression (checked at sample points), inequalities, simplified radicals, both roots in any order, small typos (edit distance) and singular or plural.</li>
+        <li><strong>Graphs and review.</strong> Line graphs drawn with Flutter's CustomPainter. Every answer gets a step-by-step solution, a hint, and &quot;More about…&quot; from the Wikipedia API, only when the page is really about that term.</li>
+        <li><strong>Character and UI.</strong> A roasting bear with a comic speech bubble on a doodle background, score roasts with Filipino humor, in English or Filipino. Built with Flutter (Material 3), with layouts for laptops and phones.</li>
+        <li><strong>Optional account and backup.</strong> Google sign-in through Firebase Authentication (OAuth 2.0 with PKCE on Windows), and module backup to Cloud Firestore. It stays inside the free Spark plan and pauses when the daily limit is hit.</li>
+        <li><strong>Security and privacy by design.</strong> Firestore security rules checked by attack tests in the Firebase emulator. Secrets live in a gitignored file, passed in at build time. Sentry crash reports carry no personal data, screenshots or breadcrumbs.</li>
+      </ol>
+    </section>
+
+    <section class="explain">
+      <h2>Tech stack</h2>
+      <p>Gamy is a cross-platform app built with Dart and Flutter for Windows and Android. It also uses JavaScript (Node.js) for the database-rule tests, PowerShell for the check script, HTML/CSS for the privacy site, and YAML for CI.</p>
+      <p>His local AI runs on the device through llama.cpp: Qwen3 0.6B (GGUF) is his chat brain, and EmbeddingGemma 300M (Q4_0) handles search by meaning. Google ML Kit reads text from photos.</p>
+      <p>His cloud services are optional: Firebase Authentication with Google Sign-In, Cloud Firestore for backup, and Firebase Hosting for the privacy page. He connects to the Wikipedia API for explanations and Hugging Face for model downloads. His databases are SQLite on the device (modules, quizzes, search vectors) and Cloud Firestore in the cloud.</p>
+      <p>For DevOps and tools, GitHub Actions runs analysis and the full test suite on every push, and a one-command PowerShell script runs the same checks locally. The Firebase emulator runs attack tests on the security rules. Sentry monitors crashes, the msix package builds the Microsoft Store package, and Gradle builds for Google Play. Obsidian keeps the build notes.</p>
+    </section>
+
+    <section class="explain">
+      <h2>Skills</h2>
+      <p class="skills-line">Dart, Flutter, JavaScript, PowerShell · on-device LLMs (llama.cpp, Qwen3, EmbeddingGemma) · RAG, embeddings, vector search · OCR (ML Kit) · SQLite · Firebase (Auth, Firestore, Hosting, security rules) · Sentry · GitHub Actions · MSIX</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Joyce Del Rosario</footer>
+</body>
+</html>

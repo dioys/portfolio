@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joyce Del Rosario | Portfolio</title>
+  <meta name="description" content="Computer Engineering graduate building AI apps, IoT systems and data tools.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+  <script src="circuit.js" defer></script>
+  <script src="slider.js" defer></script>
+</head>
+<body>
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="logo" href="#top">AEV</a>
+    <nav class="links">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <img class="photo" src="assets/photo.webp" alt="Joyce Del Rosario" width="480" height="480">
+        <div class="hero-text">
+          <p class="eyebrow">Hi, I'm</p>
+          <h1>Joyce Del Rosario</h1>
+          <p class="title">Computer Engineer · AI/Software Engineer</p>
+          <p class="lead">The future isn't built by those who know everything. It's built by those eager to
+             learn everything. As an aspiring engineer, I'm ready to learn, contribute, and grow alongside your team.</p>
+        </div>
+        <div class="buttons">
+          <a class="btn" href="#projects">View projects</a>
+          <a class="btn ghost" href="assets/Joyce_Del_Rosario_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+      <!-- Logo strip: slides right to left (the copy that makes it loop is added by slider.js) -->
+      <div class="marquee" aria-label="Tools and technologies I use">
+        <ul class="logos">
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/python.svg)"></i>Python</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/javascript.svg)"></i>JavaScript</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/dart.svg)"></i>Dart</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/flutter.svg)"></i>Flutter</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/cplusplus.svg)"></i>C++</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/php.svg)"></i>PHP</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/mysql.svg)"></i>MySQL</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/sqlite.svg)"></i>SQLite</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/html5.svg)"></i>HTML</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/css3.svg)"></i>CSS</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/git.svg)"></i>Git</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/githubactions.svg)"></i>GitHub Actions</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/docker.svg)"></i>Docker</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/firebase.svg)"></i>Firebase</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/sentry.svg)"></i>Sentry</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/qt.svg)"></i>PySide6 / Qt</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/pandas.svg)"></i>pandas</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/numpy.svg)"></i>NumPy</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/anthropic.svg)"></i>Claude</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/googlegemini.svg)"></i>Gemini</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/openai.svg)"></i>OpenAI</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/deepseek.svg)"></i>DeepSeek</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/grok.svg)"></i>Grok</li>
+          <li>AI Agents</li>
+          <li>RAG &amp; Vector Search</li>
+          <li>Power BI</li>
+          <li>PowerShell</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/arduino.svg)"></i>Arduino</li>
+          <li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/espressif.svg)"></i>ESP32</li>
+          <li>LoRa / IoT</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>Computer Engineering graduate (PRMSU, 2026) working across web, AI and IoT. I build web applications with PHP, MySQL and JavaScript,
+         AI tools in Python and Flutter, and IoT systems with ESP32 and LoRa, including a solar-powered water monitoring system tested on a real
+          shrimp farm. I enjoy solving real problems and learning new things, and that love of learning is what got me into AI. I want to join a
+           company where technology helps the community work better, for its customers and for the people around it.</p>
+    </section>
+
+    <section id="projects">
+      <div class="section-head"><h2>Projects</h2><button class="btn ghost next" aria-label="Next project">Next →</button></div>
+      <!-- Projects slider: Atom, Gamy, Shrimp Farm, drifting right to left and looping (slider.js) -->
+      <div class="slider">
+        <div class="track">
+        <article class="slide">
+          <div class="slide-head"><div class="logo-box"><img src="assets/atom/logo.png" alt="Atom logo"></div><h3>Atom</h3></div>
+          <div class="shots"><a class="media" href="projects/atom.html"><img src="assets/atom/powerbi.webp" alt="Atom building a Power BI sales report from a spoken request" loading="lazy"></a><a class="media" href="projects/atom.html"><img src="assets/atom/phone.webp" alt="Atom phone companion app controlling the laptop remotely" loading="lazy"></a><a class="media" href="projects/atom.html"><img src="assets/atom/spotify.webp" alt="Atom listening for a voice command while Spotify plays" loading="lazy"></a><a class="media" href="projects/atom.html"><img src="assets/atom/widget.webp" alt="Atom desktop assistant with the jester character" loading="lazy"></a></div>
+          <div class="slide-info">
+            <ul class="stack"><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/python.svg)"></i>Python</li><li>AI Agents</li><li>RAG &amp; Vector Search</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/qt.svg)"></i>PySide6 / Qt</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/docker.svg)"></i>Docker</li></ul>
+            <p class="details">Atom is my personal AI assistant for Windows. He runs his own AI model on my laptop, so my files and memory never leave it. He answers questions about my spreadsheets and code with sources, builds Power BI and Excel reports, controls my desktop, VS Code and Spotify, and listens for &ldquo;Hey Atom&rdquo;. I built the RAG search, caching, tool calling and safety layer myself, and packaged the model servers with Docker.</p>
+          </div>
+        </article>
+        <article class="slide">
+          <div class="slide-head"><div class="logo-box"><img src="assets/gamy/logo.png" alt="Gamy logo"></div><h3>Gamy</h3></div>
+          <div class="shots"><a class="media" href="projects/gamy.html"><img src="assets/gamy/chat.webp" alt="Gamy chat: the bear answers questions about the uploaded modules" loading="lazy"></a><a class="media" href="projects/gamy.html"><img src="assets/gamy/quiz-review.webp" alt="Gamy quiz review with correct answers and explanations" loading="lazy"></a><a class="media" href="projects/gamy.html"><img src="assets/gamy/quiz-score.webp" alt="Gamy quiz score screen with the bear reacting" loading="lazy"></a><a class="media" href="projects/gamy.html"><img src="assets/gamy/upload.webp" alt="Gamy upload screen with subjects and modules" loading="lazy"></a></div>
+          <div class="slide-info">
+            <ul class="stack"><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/flutter.svg)"></i>Flutter</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/dart.svg)"></i>Dart</li><li>On-device LLMs</li><li>RAG &amp; Vector Search</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/firebase.svg)"></i>Firebase</li></ul>
+            <p class="details">Gamy is a study buddy for college students: a roasting bear who reads your modules and quizzes you on them. His AI runs on your own laptop or phone, so your lessons stay yours. I built the quiz generator, the math engine that turns lessons into problems at three levels, the on-device RAG search, and the cloud backup with tested security rules.</p>
+          </div>
+        </article>
+        <article class="slide">
+          <div class="slide-head"><div class="logo-box"><img src="assets/shrimp/logo.png" alt="ShrimpCare logo"></div><h3>Automated Shrimp Farm Water Quality and Level Management System</h3></div>
+          <div class="shots"><a class="media" href="projects/shrimp-farm.html"><img src="assets/shrimp/dashboard.webp" alt="ShrimpCare web dashboard with live pH, dissolved oxygen, temperature, water level and turbidity" loading="lazy"></a><a class="media fit" href="projects/shrimp-farm.html"><img src="assets/shrimp/trends.webp" alt="Trend analysis chart of the pond readings over a day" loading="lazy"></a><a class="media" href="projects/shrimp-farm.html"><img src="assets/shrimp/pond.webp" alt="The shrimp pond in Zambales where the system was tested, with aerators running" loading="lazy"></a><a class="media" href="projects/shrimp-farm.html"><img src="assets/shrimp/hardware.webp" alt="Inside the floating sensor device: boards, wiring and power parts" loading="lazy"></a></div>
+          <div class="slide-info">
+            <ul class="stack"><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/arduino.svg)"></i>Arduino C/C++</li><li><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/espressif.svg)"></i>ESP32</li><li>LoRa</li><li>IoT Sensors</li><li>Web Dashboard</li></ul>
+            <p class="details">Shrimp farmers in Zambales still check their ponds by hand, and a sudden drop in oxygen can quickly stress and kill shrimp. Our team built floating, solar-powered sensor devices that measure the water around the clock and send the readings over LoRa to a controller that turns on the aerator or pump by itself. I designed the gateway and the web dashboard that put the pond&rsquo;s readings online.</p>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="item">
+        <h3>On-the-Job Trainee, IT Department (240 hours) <span>· Zambales I Electric Cooperative (ZAMECO I)</span></h3>
+        <p class="date">Midyear 2024 – 2025</p>
+        <ul>
+          <li>Developed a database-driven power trading application to support management decisions on purchasing power from different plants.</li>
+          <li>Helped repair the server and UPS system after a lightning strike, restoring critical operations and improving grounding and protection practices.</li>
+          <li>Set up PCs and re-established internet connectivity after an office relocation.</li>
+          <li>Repaired faulty UPS units, printers, and CPUs, and assisted with hardware troubleshooting across departments.</li>
+          <li>Organized and cross-referenced subsistence and employee records, performed data encoding, and processed document certifications (CTC).</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Part-Time Order Encoder, Customer Assistant &amp; Graphic Designer <span>· The Artisan, Apparel Printing &amp; Manufacturing</span></h3>
+        <p class="date">6 months</p>
+        <ul>
+          <li>Encoded customer orders accurately, keeping order details organized for production.</li>
+          <li>Assisted customers with their inquiries and orders throughout the ordering process.</li>
+          <li>Created graphic designs for apparel printing using Adobe Photoshop.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="item"><h3>Programming Languages</h3><ul class="tags"><li>Python</li><li>Dart</li><li>JavaScript</li><li>C/C++</li><li>PHP</li><li>SQL</li><li>PowerShell</li></ul></div>
+      <div class="item"><h3>Frameworks &amp; Libraries</h3><ul class="tags"><li>Flutter</li><li>Node.js</li><li>PySide6 (Qt)</li><li>NumPy</li><li>pandas</li></ul></div>
+      <div class="item"><h3>Databases</h3><ul class="tags"><li>MySQL</li><li>SQLite</li><li>Cloud Firestore</li></ul></div>
+      <div class="item"><h3>AI &amp; Machine Learning</h3><ul class="tags"><li>LLM Integration</li><li>On-device LLMs</li><li>RAG &amp; Vector Search</li><li>AI Agents &amp; Tool Calling</li><li>LoRA Fine-tuning</li><li>OCR</li><li>Speech Recognition</li></ul></div>
+      <div class="item"><h3>Cloud &amp; DevOps</h3><ul class="tags"><li>Firebase</li><li>AWS</li><li>Docker</li><li>GitHub Actions</li><li>Git/GitHub</li><li>Sentry</li></ul></div>
+      <div class="item"><h3>IoT &amp; Hardware</h3><ul class="tags"><li>ESP32</li><li>LoRa</li><li>Arduino</li><li>PIC</li></ul></div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li><p class="date">BOSH<br>40-hour training</p><h3>Certified Safety Officer II</h3></li>
+        <li><p class="date">Anthropic Claude Academy<br>Nov 2026</p><h3>Claude Code in Action</h3></li>
+        <li><p class="date">Anthropic Claude Academy<br>Nov 2026</p><h3>Claude on Google Cloud</h3></li>
+        <li><p class="date">AWS Training &amp; Certification<br>Nov 2026</p><h3>AWS SimuLearn: Cloud Computing Essentials</h3></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>[One line inviting people to reach out.]</p>
+      <div class="buttons">
+        <a class="btn" href="mailto:joycebdel@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/joyce-del-rosario-81a94241b" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/dioys">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Joyce Del Rosario</footer>
+</body>
+</html>
