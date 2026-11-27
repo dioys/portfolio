@@ -1,5 +1,6 @@
 // Logo strip + projects slider.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = matchMedia('(max-width: 640px)');   // phones: projects are stacked, so the slider rests
 
 // Logo strip: add a hidden copy of the logos so the right-to-left loop never shows a gap.
 const logos = document.querySelector('.logos');
@@ -15,6 +16,7 @@ for (const s of [...track.children]) { const c = s.cloneNode(true); c.setAttribu
 let x = 0, glide = null, hover = false, last = performance.now();
 
 function tick(now) {
+  if (phone.matches) { last = now; return requestAnimationFrame(tick); }
   const dt = Math.min(50, now - last); last = now;
   const loop = track.children[count].offsetLeft - first.offsetLeft;     // width of one round of the three projects
   if (glide) {                                                           // Next: fast, smooth glide
